@@ -1,0 +1,6 @@
+@Connector.GarminGPT.Api_HostAddress = http://localhost:5250
+
+GET {{Connector.GarminGPT.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
