@@ -1,6 +1,12 @@
-@Connector.GarminGPT.Api_HostAddress = http://localhost:5250
+@HostAddress = http://localhost:5250
 
-GET {{Connector.GarminGPT.Api_HostAddress}}/weatherforecast/
+### Recent activities (Development environment only)
+GET {{HostAddress}}/api/garmin/activities?start=0&limit=10
 Accept: application/json
 
-###
+### Invalid paging -> 400 ValidationProblemDetails
+GET {{HostAddress}}/api/garmin/activities?start=-1&limit=500
+Accept: application/json
+
+### OpenAPI document
+GET {{HostAddress}}/openapi/v1.json
