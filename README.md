@@ -52,9 +52,16 @@ npm --prefix frontend run dev
 
 ## API
 
-`GET /api/garmin/activities?start=0&limit=20` returns the newest activities
-(`limit` 1–100). Errors use RFC 7807 problem details: `400` for invalid paging,
-`502` when Garmin is unavailable or rejects the key.
+- `GET /api/garmin/activities?start=0&limit=20` returns the newest activities (`limit` 1–100).
+- `GET /api/garmin/activities/{id}` returns one activity with its summary, laps
+  (read from the original FIT file) and time in heart-rate zones.
+
+Errors use RFC 7807 problem details: `400` for invalid input, `404` when Garmin
+does not know the activity, `502` when Garmin is unavailable or rejects the key.
+
+In the dashboard, **Kopiuj do czatu** on an activity card builds a plain-text
+training report (summary, laps, heart-rate zones and your own notes) ready to
+paste into a ChatGPT conversation.
 
 The API has no authentication yet, so this endpoint is only served in the
 `Development` environment.
