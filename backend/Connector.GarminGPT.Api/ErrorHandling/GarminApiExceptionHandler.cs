@@ -1,3 +1,4 @@
+using System.Net;
 using Connector.GarminGPT.Api.Integrations.Garmin;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
@@ -18,7 +19,11 @@ public sealed partial class GarminApiExceptionHandler(
 
         LogGarminFailure(logger, garminException, (int?)garminException.StatusCode);
 
-        httpContext.Response.StatusCode = StatusCodes.Status502BadGateway;
+        var (status, title) = garminException.StatusCode == HttpStatusCode.NotFound
+            ? (StatusCodes.Status404NotFound, "Garmin resource was not found.")
+            : (StatusCodes.Status502BadGateway, "Garmin Connect is unavailable.");
+
+        httpContext.Response.StatusCode = status;
 
         return await problemDetailsService.TryWriteAsync(new ProblemDetailsContext
         {
@@ -26,8 +31,8 @@ public sealed partial class GarminApiExceptionHandler(
             Exception = exception,
             ProblemDetails = new ProblemDetails
             {
-                Status = StatusCodes.Status502BadGateway,
-                Title = "Garmin Connect is unavailable.",
+                Status = status,
+                Title = title,
                 Detail = garminException.Message,
             },
         }).ConfigureAwait(false);

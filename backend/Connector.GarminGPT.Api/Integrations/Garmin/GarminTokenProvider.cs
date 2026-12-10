@@ -81,10 +81,13 @@ public sealed partial class GarminTokenProvider(
 
         if (!response.IsSuccessStatusCode)
         {
-            throw new GarminApiException(
-                $"Garmin refused to issue an access token (HTTP {(int)response.StatusCode}). " +
-                "Check that the personal API key is valid and has not expired.",
-                response.StatusCode);
+            var statusCode = (int)response.StatusCode;
+            var message = statusCode >= 500
+                ? $"Garmin token service is temporarily unavailable (HTTP {statusCode}). Try again in a moment."
+                : $"Garmin refused to issue an access token (HTTP {statusCode}). " +
+                  "Check that the personal API key is valid and has not expired.";
+
+            throw new GarminApiException(message, response.StatusCode);
         }
 
         var body = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);

@@ -107,3 +107,31 @@ export function formatDate(value: Maybe<string>): string {
 
   return date ? dateFormatter.format(date) : value
 }
+
+const speedFormatter = new Intl.NumberFormat(LOCALE, {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+})
+
+export function formatSpeed(metersPerSecond: Maybe<number>): string {
+  if (!isFiniteNumber(metersPerSecond) || metersPerSecond <= 0) {
+    return EMPTY_VALUE
+  }
+
+  return `${speedFormatter.format(metersPerSecond * 3.6)} km/h`
+}
+
+export function formatShortDuration(seconds: Maybe<number>): string {
+  if (!isFiniteNumber(seconds) || seconds < 0) {
+    return EMPTY_VALUE
+  }
+
+  const total = Math.round(seconds)
+  const hours = Math.floor(total / 3600)
+  const minutes = Math.floor((total % 3600) / 60)
+  const remainingSeconds = pad(total % 60)
+
+  return hours > 0
+    ? `${hours}:${pad(minutes)}:${remainingSeconds}`
+    : `${minutes}:${remainingSeconds}`
+}

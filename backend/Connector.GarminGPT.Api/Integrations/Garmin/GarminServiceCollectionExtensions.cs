@@ -34,6 +34,5 @@ public static class GarminServiceCollectionExtensions
 
         client.BaseAddress = options.BaseUrl;
         client.Timeout = options.Timeout;
-        client.DefaultRequestHeaders.Accept.ParseAdd("application/json");
     }
 }

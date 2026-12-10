@@ -30,4 +30,18 @@ public sealed class GarminController(
 
         return Ok(activities);
     }
+
+    [HttpGet("activities/{activityId:long}")]
+    [ProducesResponseType<GarminActivityDetailsDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status502BadGateway)]
+    public async Task<ActionResult<GarminActivityDetailsDto>> GetActivityDetails(
+        [Range(1, long.MaxValue)] long activityId,
+        CancellationToken cancellationToken = default)
+    {
+        if (!environment.IsDevelopment())
+            return NotFound();
+
+        return Ok(await garminClient.GetActivityDetailsAsync(activityId, cancellationToken));
+    }
 }

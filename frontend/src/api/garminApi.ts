@@ -1,5 +1,6 @@
 import { httpClient } from './httpClient'
 import type { GarminActivity } from '../types/GarminActivity'
+import type { GarminActivityDetails } from '../types/GarminActivityDetails'
 
 export const garminApi = {
   async getActivities(
@@ -9,6 +10,14 @@ export const garminApi = {
   ): Promise<GarminActivity[]> {
     const response = await httpClient.get<GarminActivity[]>('/garmin/activities', {
       params: { start, limit },
+      signal,
+    })
+
+    return response.data
+  },
+
+  async getActivityDetails(activityId: number, signal?: AbortSignal): Promise<GarminActivityDetails> {
+    const response = await httpClient.get<GarminActivityDetails>(`/garmin/activities/${activityId}`, {
       signal,
     })
 

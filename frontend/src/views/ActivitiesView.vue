@@ -5,7 +5,10 @@ import Message from 'primevue/message'
 import ProgressSpinner from 'primevue/progressspinner'
 import { computed, ref } from 'vue'
 
+import type { GarminActivity } from '../types/GarminActivity'
+
 import { getErrorMessage } from '../api/httpClient'
+import CopyTrainingDialog from '../components/CopyTrainingDialog.vue'
 import {
   DEFAULT_ACTIVITIES_LIMIT,
   useGarminActivities,
@@ -44,6 +47,14 @@ function goToPreviousPage() {
 
 function goToNextPage() {
   start.value += limit
+}
+
+const isCopyDialogVisible = ref(false)
+const selectedActivity = ref<GarminActivity | null>(null)
+
+function openCopyDialog(activity: GarminActivity) {
+  selectedActivity.value = activity
+  isCopyDialogVisible.value = true
 }
 </script>
 
@@ -147,6 +158,17 @@ function goToNextPage() {
               </div>
             </dl>
           </template>
+
+          <template #footer>
+            <Button
+              label="Kopiuj do czatu"
+              icon="pi pi-copy"
+              severity="secondary"
+              size="small"
+              outlined
+              @click="openCopyDialog(activity)"
+            />
+          </template>
         </Card>
       </li>
     </ul>
@@ -174,5 +196,11 @@ function goToNextPage() {
         @click="goToNextPage"
       />
     </nav>
+
+    <CopyTrainingDialog
+      v-model:visible="isCopyDialogVisible"
+      :activity-id="selectedActivity?.activityId ?? null"
+      :activity-name="selectedActivity?.activityName ?? ''"
+    />
   </main>
 </template>

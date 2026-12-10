@@ -6,4 +6,8 @@ public interface IGarminClient
         int start,
         int limit,
         CancellationToken cancellationToken = default);
+
+    Task<GarminActivityDetailsDto> GetActivityDetailsAsync(
+        long activityId,
+        CancellationToken cancellationToken = default);
 }
